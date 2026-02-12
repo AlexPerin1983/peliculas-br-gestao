@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/* ============================================
+   PELÍCULAS BR — BRUTALIST DESIGN SYSTEM
+   ============================================ */
+
+@theme {
+  /* Colors */
+  --color-brutal-black: #0a0a0a;
+  --color-brutal-white: #fafafa;
+  --color-brutal-gray-50: #f5f5f5;
+  --color-brutal-gray-100: #e5e5e5;
+  --color-brutal-gray-200: #d4d4d4;
+  --color-brutal-gray-300: #a3a3a3;
+  --color-brutal-gray-400: #737373;
+  --color-brutal-gray-500: #525252;
+  --color-brutal-gray-600: #404040;
+  --color-brutal-gray-700: #262626;
+  --color-brutal-gray-800: #171717;
+  --color-brutal-gray-900: #0a0a0a;
+
+  --color-brutal-accent: #2563eb;
+  --color-brutal-accent-hover: #1d4ed8;
+  --color-brutal-success: #16a34a;
+  --color-brutal-warning: #d97706;
+  --color-brutal-danger: #dc2626;
+  --color-brutal-info: #0891b2;
+
+  /* Borders */
+  --border-brutal: 2px solid #0a0a0a;
+  --border-brutal-light: 1px solid #e5e5e5;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+
+  /* Fonts */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-display);
+    background: var(--color-brutal-gray-50);
+    color: var(--color-brutal-gray-900);
+    min-height: 100vh;
+  }
+
+  /* Brutalist Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brutal-gray-300);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brutal-gray-400);
+  }
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
+@layer components {
+
+  /* Brutalist Card */
+  .brutal-card {
+    background: white;
+    border: 2px solid var(--color-brutal-gray-900);
+    transition: transform 80ms ease, box-shadow 80ms ease;
+  }
+
+  .brutal-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--color-brutal-gray-900);
+  }
+
+  /* Brutalist Button */
+  .brutal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--color-brutal-gray-900);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 80ms ease;
+    background: white;
+    color: var(--color-brutal-gray-900);
+  }
+
+  .brutal-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--color-brutal-gray-900);
+  }
+
+  .brutal-btn:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  .brutal-btn-primary {
+    background: var(--color-brutal-gray-900);
+    color: white;
+  }
+
+  .brutal-btn-danger {
+    background: var(--color-brutal-danger);
+    color: white;
+    border-color: var(--color-brutal-danger);
+  }
+
+  .brutal-btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  /* Brutalist Input */
+  .brutal-input {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 2px solid var(--color-brutal-gray-900);
+    font-size: 0.875rem;
+    background: white;
+    outline: none;
+    transition: box-shadow 80ms ease;
+  }
+
+  .brutal-input:focus {
+    box-shadow: 3px 3px 0 var(--color-brutal-accent);
+  }
+
+  .brutal-input::placeholder {
+    color: var(--color-brutal-gray-300);
+  }
+
+  .brutal-select {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 2px solid var(--color-brutal-gray-900);
+    font-size: 0.875rem;
+    background: white;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+  }
+
+  .brutal-select:focus {
+    box-shadow: 3px 3px 0 var(--color-brutal-accent);
+  }
+
+  /* Brutalist Badge */
+  .brutal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 2px solid currentColor;
+  }
+
+  /* Label */
+  .brutal-label {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-brutal-gray-500);
+    margin-bottom: 0.375rem;
+  }
+
+  /* Data Table */
+  .brutal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+
+  .brutal-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-brutal-gray-500);
+    border-bottom: 2px solid var(--color-brutal-gray-900);
+    background: var(--color-brutal-gray-50);
+    white-space: nowrap;
+  }
+
+  .brutal-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-brutal-gray-100);
+    vertical-align: middle;
+  }
+
+  .brutal-table tr:hover td {
+    background: var(--color-brutal-gray-50);
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 200ms ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 150ms ease-out;
+}
